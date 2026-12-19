@@ -17,12 +17,13 @@ jobs:
           distribution: temurin
           java-version: '25'
       - name: Unzip source
-        run: unzip -q IdentitySteal-v1_2_0-development-source.zip -d work
+        run: unzip -q IdentitySteal-*.zip -d work
       - name: Build plugin
-        run: mvn --batch-mode clean package
-        working-directory: work/IdentitySteal
+        run: |
+          cd "$(dirname "$(find work -name pom.xml | head -1)")"
+          mvn --batch-mode clean package
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: IdentitySteal-1.2.0
-          path: work/IdentitySteal/target/IdentitySteal-1.2.0.jar
+          path: work/**/target/IdentitySteal-1.2.0.jar
